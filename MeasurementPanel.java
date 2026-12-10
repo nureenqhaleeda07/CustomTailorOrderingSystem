@@ -19,14 +19,14 @@ public class MeasurementPanel extends JPanel {
                 TitledBorder.LEFT,
                 TitledBorder.TOP));
 
-        // 1. Bina JTextField untuk Customer Name dan 4 ukuran badan
+       
         txtName = new JTextField(15);
         txtShoulder = new JTextField(10);
         txtChest = new JTextField(10);
         txtWaist = new JTextField(10);
         txtLength = new JTextField(10);
 
-        // 2. Susun Label & TextField ke dalam Panel
+       
         add(new JLabel("Customer Name:"));
         add(txtName);
 
@@ -42,7 +42,6 @@ public class MeasurementPanel extends JPanel {
         add(new JLabel("Length (in):"));
         add(txtLength);
 
-        // 3. Pasang Keyboard Event (KeyListener) untuk sekat huruf pada kotak ukuran
         attachNumericKeyFilter(txtShoulder, "Shoulder");
         attachNumericKeyFilter(txtChest, "Chest");
         attachNumericKeyFilter(txtWaist, "Waist");
@@ -74,7 +73,7 @@ public class MeasurementPanel extends JPanel {
         });
     }
 
-    // Input Validation sebelum kira harga (Dipanggil oleh TailorOrderGUI)
+    // Input Validation 
     public boolean validateInputs() {
         try {
             String name = txtName.getText().trim();
@@ -116,7 +115,7 @@ public class MeasurementPanel extends JPanel {
         return Double.parseDouble(value.trim());
     }
 
-    // Getter methods untuk diambil oleh TailorOrderGUI
+    
     public String getCustomerName() {
         return txtName.getText().trim();
     }
@@ -137,7 +136,6 @@ public class MeasurementPanel extends JPanel {
         return Double.parseDouble(txtLength.getText().trim());
     }
 
-    // Reset semua kotak input
     public void clearFields() {
         try {
             txtName.setText("");
