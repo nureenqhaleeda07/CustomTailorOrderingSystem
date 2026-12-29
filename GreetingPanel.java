@@ -15,7 +15,7 @@ public class GreetingPanel extends JPanel {
         titleLabel.setFont(new Font("SansSerif", Font.BOLD, 22));
         titleLabel.setForeground(Color.WHITE);
 
-        subtitleLabel = new JLabel("Bespoke Traditional & Modern Attire | Quality Guaranteed", SwingConstants.CENTER);
+        subtitleLabel = new JLabel("Jahitan Kemas,Memikat Hati", SwingConstants.CENTER);
         subtitleLabel.setFont(new Font("SansSerif", Font.ITALIC, 13));
         subtitleLabel.setForeground(new Color(210, 230, 220));
 
