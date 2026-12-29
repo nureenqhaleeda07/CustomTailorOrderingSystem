@@ -5,7 +5,6 @@ import java.awt.event.*;
 
 public class AddOnPanel extends JPanel {
 
-    // Attributes declaration
     private JCheckBox embroidery;
     private JCheckBox buttons;
     private JCheckBox lining;
@@ -15,13 +14,10 @@ public class AddOnPanel extends JPanel {
 
     private double total;
 
-    // Constructor
     public AddOnPanel() {
 
-        // Set layout
         setLayout(new GridLayout(6, 1));
 
-        // Create components
         JLabel title = new JLabel("Additional Services");
 
         embroidery = new JCheckBox("Custom Embroidery - RM25");
@@ -31,7 +27,6 @@ public class AddOnPanel extends JPanel {
 
         totalLabel = new JLabel("Total Add-On: RM0.00");
 
-        // Add components
         add(title);
         add(embroidery);
         add(buttons);
@@ -39,7 +34,6 @@ public class AddOnPanel extends JPanel {
         add(express);
         add(totalLabel);
 
-        // Register action listener
         embroidery.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 calculateTotal();
@@ -65,7 +59,6 @@ public class AddOnPanel extends JPanel {
         });
     }
 
-    // Calculate total price
     public void calculateTotal() {
 
         total = 0;
@@ -89,7 +82,6 @@ public class AddOnPanel extends JPanel {
         totalLabel.setText("Total Add-On: RM" + String.format("%.2f", total));
     }
 
-    // Main method
     public static void main(String[] args) {
 
         JFrame frame = new JFrame("Add On Services");
