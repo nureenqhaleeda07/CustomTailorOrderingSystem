@@ -1,4 +1,3 @@
-
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
@@ -17,6 +16,7 @@ public class AddOnPanel extends JPanel {
     public AddOnPanel() {
 
         setLayout(new GridLayout(6, 1));
+        setBorder(BorderFactory.createTitledBorder("Add-On / Finishing"));
 
         JLabel title = new JLabel("Additional Services");
 
@@ -80,6 +80,27 @@ public class AddOnPanel extends JPanel {
         }
 
         totalLabel.setText("Total Add-On: RM" + String.format("%.2f", total));
+    }
+
+    public double getAddOnCost() {
+        return total;
+    }
+
+    public String getAddOnDetails() {
+        StringBuilder sb = new StringBuilder();
+        if (embroidery.isSelected()) sb.append("- Custom Embroidery (RM25.00)\n");
+        if (buttons.isSelected()) sb.append("- Exclusive Buttons / Hidden Zip (RM15.00)\n");
+        if (lining.isSelected()) sb.append("- Full Lining (RM30.00)\n");
+        if (express.isSelected()) sb.append("- Express Service (RM20.00)\n");
+        return sb.length() == 0 ? "None" : sb.toString().trim();
+    }
+
+    public void clearSelection() {
+        embroidery.setSelected(false);
+        buttons.setSelected(false);
+        lining.setSelected(false);
+        express.setSelected(false);
+        calculateTotal();
     }
 
     public static void main(String[] args) {
