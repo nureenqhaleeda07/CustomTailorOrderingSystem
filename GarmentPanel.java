@@ -5,9 +5,10 @@ import javax.swing.*;
 
 public class GarmentPanel extends JPanel {
 
+    // declaration
     private final CardLayout layout = new CardLayout();
 
-    // ButtonGroup sebagai field supaya boleh diakses oleh getSelectedGarment() &
+    // buttongroup sebagai field supaya boleh diakses oleh getSelectedGarment() &
     // clearSelection()
     private final ButtonGroup jenis = new ButtonGroup();
     private final ButtonGroup kurung = new ButtonGroup();
@@ -33,6 +34,7 @@ public class GarmentPanel extends JPanel {
     private final JLabel p2Preview = new JLabel("Hover pilihan untuk lihat contoh", SwingConstants.CENTER);
     private final JLabel p3Preview = new JLabel("Hover pilihan untuk lihat contoh", SwingConstants.CENTER);
 
+    // function garmentpanel
     public GarmentPanel() {
         setLayout(layout);
 
@@ -139,9 +141,9 @@ public class GarmentPanel extends JPanel {
         p3.add(p3Bottom, BorderLayout.SOUTH);
 
         // daftar panel & event listeners
-        add(p1, "MENU");
-        add(p2, "KURUNG");
-        add(p3, "KEBAYA");
+        add(p1, "MENU"); // baju kurung & kebaya
+        add(p2, "KURUNG"); // pilihan kurung
+        add(p3, "KEBAYA"); // pilihan kebaya
 
         nextButton.addActionListener(e -> {
             if (bajuKrng.isSelected()) {
@@ -153,6 +155,7 @@ public class GarmentPanel extends JPanel {
             }
         });
 
+        // back button
         back1.addActionListener(e -> {
             kurung.clearSelection();
             layout.show(this, "MENU");
@@ -165,6 +168,7 @@ public class GarmentPanel extends JPanel {
     }
 
     // methods untuk TailorOrderGUI
+    // return garment name
     public String getSelectedGarment() {
         if (krngKedah.isSelected())
             return "Baju Kurung Kedah";
@@ -183,6 +187,7 @@ public class GarmentPanel extends JPanel {
         return null;
     }
 
+    // return harga
     public double getGarmentCost() {
         if (krngKedah.isSelected())
             return 120.00;
@@ -201,6 +206,7 @@ public class GarmentPanel extends JPanel {
         return 0.00;
     }
 
+    // reset choices
     public void clearSelection() {
         jenis.clearSelection();
         kurung.clearSelection();
@@ -242,6 +248,7 @@ public class GarmentPanel extends JPanel {
         return null;
     }
 
+    // pair radio button 24x24 icon
     private static JPanel createOptionRow(
             JRadioButton radioBtn,
             String smallIconPath,
@@ -251,6 +258,7 @@ public class GarmentPanel extends JPanel {
 
         JPanel row = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 2));
 
+        // resize tanpa stretching
         ImageIcon smallIcon = loadScaledIcon(smallIconPath, 24, 24);
         JLabel iconLabel = (smallIcon != null) ? new JLabel(smallIcon) : new JLabel("👗");
 
