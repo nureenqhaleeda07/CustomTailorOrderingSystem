@@ -4,6 +4,10 @@ import java.text.DecimalFormat;
 import javax.swing.*;
 
 public class TailorOrderGUI extends JFrame {
+    private GreetingPanel greetingPanel;
+    private GarmentPanel garmentPanel;
+    private FabricPanel fabricPanel;
+    private AddOnPanel addOnPanel;
     private MeasurementPanel measurements;
     private CalculationReceipt calculator;
 
@@ -14,25 +18,29 @@ public class TailorOrderGUI extends JFrame {
         calculator = new CalculationReceipt();
 
         setTitle("Custom Tailor Ordering System");
-        setSize(850, 620);
+        setSize(950, 720);
         setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
         setLocationRelativeTo(null);
         setLayout(new BorderLayout(10, 10));
 
         setJMenuBar(buildMenuBar());
 
+        greetingPanel = new GreetingPanel();
         JPanel topContainer = new JPanel(new BorderLayout());
         topContainer.add(buildToolBar(), BorderLayout.NORTH);
-        topContainer.add(buildPlaceholderGreeting(), BorderLayout.SOUTH);
+        topContainer.add(greetingPanel, BorderLayout.SOUTH);
         add(topContainer, BorderLayout.NORTH);
 
+        garmentPanel = new GarmentPanel();
+        fabricPanel = new FabricPanel();
+        addOnPanel = new AddOnPanel();
         measurements = new MeasurementPanel();
 
         JPanel centerPanel = new JPanel(new GridLayout(2, 2, 10, 10));
         centerPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
-        centerPanel.add(buildPlaceholderPanel("Garment Selection (Pending JPanel update)"));
-        centerPanel.add(buildPlaceholderPanel("Fabric Selection (Pending FabricPanel)"));
-        centerPanel.add(buildPlaceholderPanel("Add-On Selection (Pending AddOnPanel)"));
+        centerPanel.add(garmentPanel);
+        centerPanel.add(fabricPanel);
+        centerPanel.add(addOnPanel);
         centerPanel.add(measurements);
         add(centerPanel, BorderLayout.CENTER);
 
@@ -109,25 +117,6 @@ public class TailorOrderGUI extends JFrame {
         return toolBar;
     }
 
-    private JPanel buildPlaceholderGreeting() {
-        JPanel p = new JPanel();
-        p.setBackground(new Color(20, 60, 45));
-        p.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
-        JLabel title = new JLabel("Custom Tailor Ordering System");
-        title.setForeground(Color.WHITE);
-        title.setFont(new Font("SansSerif", Font.BOLD, 18));
-        p.add(title);
-        return p;
-    }
-
-    private JPanel buildPlaceholderPanel(String text) {
-        JPanel p = new JPanel(new BorderLayout());
-        p.setBorder(BorderFactory.createTitledBorder(text));
-        JLabel lbl = new JLabel(text, SwingConstants.CENTER);
-        p.add(lbl, BorderLayout.CENTER);
-        return p;
-    }
-
     private JPanel buildButtonPanel() {
         JPanel panel = new JPanel(new FlowLayout(FlowLayout.CENTER, 12, 10));
 
@@ -155,18 +144,27 @@ public class TailorOrderGUI extends JFrame {
                 return;
             }
 
+            String garmentName = garmentPanel.getSelectedGarment();
+            if (garmentName == null) {
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Sila pilih pakaian yang spesifik (Kurung / Kebaya) terlebih dahulu!",
+                        "Garment Selection Required",
+                        JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+
             String customerName = measurements.getCustomerName();
             String measurementDetails = "Shoulder: " + measurements.getShoulder() + " in\n"
                     + "Chest   : " + measurements.getChest() + " in\n"
                     + "Waist   : " + measurements.getWaist() + " in\n"
                     + "Length  : " + measurements.getLength() + " in";
 
-            String garmentName = "Baju Kurung (Sample)";
-            double garmentPrice = 120.0;
-            String fabricName = "Pending Fabric";
-            double fabricPrice = 0.0;
-            String addOnDetails = "Pending Add-Ons";
-            double addOnPrice = 0.0;
+            double garmentPrice = garmentPanel.getGarmentCost();
+            String fabricName = fabricPanel.getSelectedFabric();
+            double fabricPrice = fabricPanel.getFabricCost();
+            String addOnDetails = addOnPanel.getAddOnDetails();
+            double addOnPrice = addOnPanel.getAddOnCost();
 
             if (!calculator.validateCustomerName(customerName) ||
                 !calculator.validatePrices(garmentPrice, fabricPrice, addOnPrice)) {
@@ -246,6 +244,9 @@ public class TailorOrderGUI extends JFrame {
 
     private void resetForm() {
         try {
+            garmentPanel.clearSelection();
+            fabricPanel.clearSelection();
+            addOnPanel.clearSelection();
             measurements.clearFields();
             lastReceipt = "";
             JOptionPane.showMessageDialog(this, "Order form has been reset.", "Reset", JOptionPane.INFORMATION_MESSAGE);
