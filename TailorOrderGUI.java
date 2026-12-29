@@ -38,10 +38,11 @@ public class TailorOrderGUI extends JFrame {
 
         JPanel centerPanel = new JPanel(new GridLayout(2, 2, 10, 10));
         centerPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
-        centerPanel.add(measurements);   
-        centerPanel.add(garmentPanel);   
-        centerPanel.add(fabricPanel);    
-        centerPanel.add(addOnPanel);     
+        centerPanel.add(measurements);
+        centerPanel.add(garmentPanel);
+        centerPanel.add(fabricPanel);
+        centerPanel.add(addOnPanel);
+        add(centerPanel, BorderLayout.CENTER);
 
         add(buildButtonPanel(), BorderLayout.SOUTH);
 
@@ -182,7 +183,7 @@ public class TailorOrderGUI extends JFrame {
             double grandTotal = calculator.calculateGrandTotal(subtotal, sst);
             DecimalFormat df = new DecimalFormat("0.00");
 
-            lastReceipt = "   CUSTOM TAILOR ORDERING SYSTEM\n"
+            lastReceipt = "       CUSTOM TAILOR ORDERING SYSTEM\n"
                     + "------------------------------------------\n"
                     + "Customer Name: " + customerName.trim() + "\n"
                     + "------------------------------------------\n"
